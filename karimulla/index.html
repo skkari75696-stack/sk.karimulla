@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch New Movies, Web Series, and Hollywood Blockbusters on Netflix. Unlimited streaming on your phone, tablet, laptop, and TV.">
+  <meta name="keywords" content="Netflix, Stream Movies, Web Series, Hollywood Movies, Online Streaming, Watch Movies">
+  <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header / Navbar Section
+       ========================================================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo" id="logoLink">
+        <i class="fas fa-play-circle"></i> NETFLIX
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-item active" onclick="app.currentGenre='all'; app.renderAllCarousels();">Home</a></li>
+        <li><a class="nav-item" onclick="app.currentGenre='series'; app.renderAllCarousels();">Web Series</a></li>
+        <li><a class="nav-item" onclick="app.currentGenre='movies'; app.renderAllCarousels();">Movies</a></li>
+        <li><a class="nav-item" onclick="app.currentGenre='hollywood'; app.renderAllCarousels();">Hollywood</a></li>
+        <li><a class="nav-item" onclick="app.currentGenre='my-list'; app.renderAllCarousels();">My List</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right">
+      <!-- Instant Search Input -->
+      <div class="search-box" id="searchBox">
+        <i class="fas fa-search search-icon" id="searchIcon"></i>
+        <input type="text" class="search-input" id="searchInput" placeholder="Titles, genres, actors...">
+      </div>
+
+      <!-- Mobile Phone Login Button -->
+      <button class="btn-login" id="navLoginBtn">Sign In</button>
+
+      <!-- Logged-in Profile Menu -->
+      <div class="profile-menu-container" id="profileMenuContainer" style="display: none;">
+        <div class="profile-trigger">
+          <img src="" alt="Profile Avatar" class="profile-avatar-sm" id="navActiveProfileAvatar">
+          <i class="fas fa-caret-down" style="font-size:12px;color:#fff;"></i>
+        </div>
+        <div class="profile-dropdown">
+          <div class="dropdown-item" id="switchProfileBtn"><i class="fas fa-user-circle"></i> Switch Profile</div>
+          <div class="dropdown-item" onclick="app.currentGenre='my-list'; app.renderAllCarousels();"><i class="fas fa-bookmark"></i> My Watchlist</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="profileLogoutBtn"><i class="fas fa-sign-out-alt"></i> Sign Out of Netflix</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       Hero Banner Section
+       ========================================================================== -->
+  <header class="hero-banner" id="heroBanner">
+    <video class="hero-video-bg" id="heroVideoBg" muted loop playsinline></video>
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+      <div class="badge-netflix-original"><i class="fas fa-film"></i> N E T F L I X &nbsp; S E R I E S</div>
+      <h1 class="hero-title" id="heroTitle">Stranger Chronicles</h1>
+      
+      <div class="hero-meta">
+        <span class="match-score" id="heroMatch">99% Match</span>
+        <span class="badge-tag">2026</span>
+        <span class="badge-tag">16+</span>
+        <span class="badge-tag" id="heroQualityTag">4K Ultra HD</span>
+      </div>
+
+      <p class="hero-description" id="heroDesc">
+        When a rift in space-time opens beneath a high-tech metropolis, a secret squad of rogue scientists must navigate alternate dimensions to prevent total reality collapse.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-hero btn-hero-play" id="heroPlayBtn"><i class="fas fa-play"></i> Play</button>
+        <button class="btn-hero btn-hero-info" id="heroInfoBtn"><i class="fas fa-info-circle"></i> More Info</button>
+      </div>
+    </div>
+
+    <!-- Mute/Unmute Audio Toggle -->
+    <button class="sound-toggle-btn" id="heroSoundBtn"><i class="fas fa-volume-mute"></i></button>
+  </header>
+
+  <!-- ==========================================================================
+       Genre Selection Chips
+       ========================================================================== -->
+  <div class="genre-bar">
+    <button class="genre-chip active" data-genre="all">All Genres</button>
+    <button class="genre-chip" data-genre="movies">Movies</button>
+    <button class="genre-chip" data-genre="series">Web Series</button>
+    <button class="genre-chip" data-genre="hollywood">Hollywood Hits</button>
+    <button class="genre-chip" data-genre="sci-fi">Sci-Fi</button>
+    <button class="genre-chip" data-genre="action">Action & Thriller</button>
+    <button class="genre-chip" data-genre="my-list">My Watchlist</button>
+  </div>
+
+  <!-- ==========================================================================
+       Main Content Carousels
+       ========================================================================== -->
+  <main class="main-content">
+    
+    <!-- Top 10 Today Row -->
+    <section class="category-row">
+      <div class="row-header">
+        <h2 class="row-title">Top 10 Movies & Web Series Today <span>GLOBAL TOP 10</span></h2>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="app.scrollCarousel('top10Carousel', 'left')"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-container" id="top10Carousel"></div>
+        <button class="carousel-btn right" onclick="app.scrollCarousel('top10Carousel', 'right')"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- Trending Now -->
+    <section class="category-row">
+      <div class="row-header">
+        <h2 class="row-title">Trending Now</h2>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="app.scrollCarousel('trendingRow', 'left')"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-container" id="trendingRow"></div>
+        <button class="carousel-btn right" onclick="app.scrollCarousel('trendingRow', 'right')"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- Hollywood Movies -->
+    <section class="category-row">
+      <div class="row-header">
+        <h2 class="row-title">Hollywood Blockbusters</h2>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="app.scrollCarousel('hollywoodRow', 'left')"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-container" id="hollywoodRow"></div>
+        <button class="carousel-btn right" onclick="app.scrollCarousel('hollywoodRow', 'right')"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- Popular Web Series -->
+    <section class="category-row">
+      <div class="row-header">
+        <h2 class="row-title">Binge-Worthy Web Series</h2>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="app.scrollCarousel('seriesRow', 'left')"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-container" id="seriesRow"></div>
+        <button class="carousel-btn right" onclick="app.scrollCarousel('seriesRow', 'right')"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- My Watchlist Row -->
+    <section class="category-row">
+      <div class="row-header">
+        <h2 class="row-title">My List</h2>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="app.scrollCarousel('myListRow', 'left')"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-container" id="myListRow"></div>
+        <button class="carousel-btn right" onclick="app.scrollCarousel('myListRow', 'right')"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Detail Preview Modal
+       ========================================================================== -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="detail-modal">
+      <button class="modal-close-btn" id="detailModalCloseBtn"><i class="fas fa-times"></i></button>
+      
+      <div class="modal-hero" id="modalHero">
+        <div class="modal-hero-overlay"></div>
+        <div class="modal-hero-content">
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="hero-buttons">
+            <button class="btn-hero btn-hero-play" id="modalPlayBtn"><i class="fas fa-play"></i> Play</button>
+            <button class="btn-icon-circle" id="modalListBtn"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <div class="hero-meta" style="margin-bottom:18px;">
+            <span class="match-score" id="modalMatch"></span>
+            <span class="badge-tag" id="modalYear"></span>
+            <span class="badge-tag" id="modalMaturity"></span>
+            <span class="badge-tag" id="modalDuration"></span>
+          </div>
+          <p class="modal-synopsis" id="modalSynopsis"></p>
+        </div>
+        
+        <div class="modal-cast-info">
+          <p>Cast: <span id="modalCast"></span></p>
+          <p style="margin-top:10px;">Director: <span id="modalDirector"></span></p>
+          <p style="margin-top:10px;">Genres: <span id="modalGenres"></span></p>
+        </div>
+
+        <div class="episodes-section" id="modalEpisodesContainer" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Mobile Number & OTP Authentication Modal
+       ========================================================================== -->
+  <div class="auth-modal-backdrop" id="authModal">
+    <div class="auth-card">
+      <button class="modal-close-btn" id="authCloseBtn"><i class="fas fa-times"></i></button>
+      
+      <div id="authPhoneSection">
+        <h2 class="auth-title">Sign In</h2>
+        <p class="auth-subtitle">Enter your mobile number to get an instant 6-digit OTP passcode.</p>
+        
+        <div class="phone-input-group">
+          <select class="country-select" id="countryCodeSelect">
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+91" selected>🇮🇳 +91</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+61">🇦🇺 +61</option>
+            <option value="+81">🇯🇵 +81</option>
+          </select>
+          <input type="tel" class="phone-input" id="authPhoneInput" placeholder="Mobile Number (e.g. 9876543210)" maxlength="10">
+        </div>
+
+        <button class="btn-auth-submit" id="btnGetOtp">Get OTP Code</button>
+      </div>
+
+      <div id="authOtpSection" style="display: none;">
+        <h2 class="auth-title">Verify OTP</h2>
+        <p class="auth-subtitle">Code sent to <span id="sentPhoneDisplay" style="color:#fff;font-weight:700;"></span></p>
+
+        <div class="otp-box-container">
+          <input type="text" class="otp-digit" maxlength="1" autofocus>
+          <input type="text" class="otp-digit" maxlength="1">
+          <input type="text" class="otp-digit" maxlength="1">
+          <input type="text" class="otp-digit" maxlength="1">
+          <input type="text" class="otp-digit" maxlength="1">
+          <input type="text" class="otp-digit" maxlength="1">
+        </div>
+
+        <button class="btn-auth-submit" id="btnVerifyOtp">Verify & Continue</button>
+
+        <button class="demo-otp-btn" id="btnDemoOtp"><i class="fas fa-magic"></i> Auto-Fill Demo OTP (123456)</button>
+
+        <div class="otp-timer-info">
+          Resend OTP code available in <span style="color:var(--primary-red);font-weight:700;">30s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Fullscreen Video Player Overlay
+       ========================================================================== -->
+  <div class="player-container" id="playerModal">
+    <div class="player-top-bar">
+      <button class="player-back-btn" id="playerCloseBtn">
+        <i class="fas fa-arrow-left"></i>
+        <span class="player-title" id="playerTitleText">Playing Title</span>
+      </button>
+      <button class="skip-intro-btn" id="playerSkipIntroBtn" style="display:none;"><i class="fas fa-forward"></i> Skip Intro</button>
+    </div>
+
+    <video class="video-element" id="mainVideoPlayer" playsinline></video>
+
+    <div class="player-controls">
+      <div class="timeline-container" id="playerTimeline">
+        <div class="timeline-progress" id="playerProgress"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="controls-left">
+          <button class="ctrl-btn" id="playerPlayPauseBtn"><i class="fas fa-play"></i></button>
+          <button class="ctrl-btn" onclick="document.getElementById('mainVideoPlayer').currentTime -= 10"><i class="fas fa-undo-alt"></i></button>
+          <button class="ctrl-btn" onclick="document.getElementById('mainVideoPlayer').currentTime += 10"><i class="fas fa-redo-alt"></i></button>
+          
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="ctrl-btn" id="playerVolumeBtn"><i class="fas fa-volume-up"></i></button>
+            <input type="range" id="playerVolumeSlider" min="0" max="1" step="0.1" value="1" style="width:70px;accent-color:var(--primary-red);cursor:pointer;">
+          </div>
+
+          <span class="time-display" id="playerTimeDisplay">0:00 / 0:00</span>
+        </div>
+
+        <div class="controls-right">
+          <button class="ctrl-btn" title="Subtitles & Audio"><i class="fas fa-closed-captioning"></i></button>
+          <button class="ctrl-btn" id="playerFullscreenBtn"><i class="fas fa-expand"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Application Scripts -->
+  <script src="moviesData.js"></script>
+  <script src="player.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
